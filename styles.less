@@ -1,0 +1,208 @@
+body {
+  background: #000;
+}
+
+a {
+  color: #ff0;
+}
+
+.cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+
+  .hi {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+
+    // shape card background gradient, with separate opacities for white & black, pretty cool
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(0, 0, 0, 0.3));
+    padding: 1rem;
+
+    color: #fff;
+
+    font-family: Avenir, Helvetica, sans-serif;
+    font-size: 24px;
+    line-height: 26px;
+    text-align: center;
+
+    // without this, shape and anchor images will be displaced if either song or artist name lines are larger than "Click to unmute"
+    min-width: 220px;
+
+    span {
+      color: #ff0;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    em {
+      font-style: normal;
+
+      &.hidden {
+        display: none;
+      }
+    }
+  }
+
+.widget-stack {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  width: max-content;
+}
+
+.hinfo {
+  position: static;
+
+  background: rgba(0,0,0,0.3);
+  padding: 1rem;
+
+  color: #fff;
+
+  font-family: Avenir, Helvetica, sans-serif;
+  font-size: 24px;
+  line-height: 26px;
+  text-align: center;
+
+  // without this, shape and anchor images will be displaced if either song or artist name lines are larger than "Click to unmute"
+  min-width: 220px;
+  width: 100%;
+
+    button {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.5rem 1rem;
+      font-family: Avenir, Helvetica, sans-serif;
+      font-size: 20px;
+      cursor: pointer;
+      border-radius: 4px;
+      margin: 0.25rem 0;
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    margin-top: 0.25rem;
+
+      button {
+        margin: 0;
+        padding: 0.5rem 0.75rem;
+        font-size: 24px;
+        min-width: 50px;
+      }
+    }
+
+    span {
+      color: #ff0;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    em {
+      font-style: normal;
+
+      &.hidden {
+        display: none;
+      }
+    }
+  }
+
+.scale-selector {
+  position: static;
+
+  background: rgba(0,0,0,0.3);
+  padding: 1rem;
+
+  color: #fff;
+
+  font-family: Avenir, Helvetica, sans-serif;
+  font-size: 24px;
+  line-height: 26px;
+  text-align: center;
+
+  min-width: 220px;
+  width: 100%;
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    select {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.5rem;
+      font-family: Avenir, Helvetica, sans-serif;
+      font-size: 20px;
+      cursor: pointer;
+      border-radius: 4px;
+      
+      option {
+        background: #000;
+        color: #fff;
+      }
+    }
+
+    span {
+      color: #ff0;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    em {
+      font-style: normal;
+
+      &.hidden {
+        display: none;
+      }
+    }
+  }
+
+}
+
+.player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  .screen {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+
+    margin: auto;
+
+    opacity: 0;
+    transition: opacity .5s;
+
+    &.active {
+      opacity: 1;
+    }
+  }
+}
