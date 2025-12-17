@@ -22,36 +22,36 @@
     var vids;
     // start at -1 so playNext lands on 0
     var currentVideo = -1;
-    var currentEndpoint = 'https://api-9q2sw.ondigitalocean.app/current';
+    var currentEndpoint;
 
     const SCALE_OPTIONS = {
       'd-kurd': {
         name: 'D Kurd',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?shape=1R&anchor=R'
+        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=1R&anchor=R'
       },
       'b-amara': {
         name: 'B Amara',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?shape=2L&shape=3L&anchor=T'
+        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=2L&shape=3L&anchor=T'
       },
       'e-amara': {
         name: 'E Amara',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?shape=1L&shape=2L&anchor=M'
+        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=1L&shape=2L&anchor=M'
       },
       'c-sharp-pygmy': {
         name: 'C# Pygmy',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?shape=4L&anchor=B'
+        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=4L&anchor=B'
       },
       'low-f-sharp-pygmy': {
         name: 'Low F# Pygmy',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?shape=3L&shape=4L&anchor=V'
+        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=3L&shape=4L&anchor=V'
       },
       'f-astronaut': {
         name: 'F2 Astronaut 16',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?shape=4R&anchor=F'
+        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=4R&anchor=F'
       },
       'c-aegean': {
         name: 'C Aegean',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?shape=1L&anchor=D'
+        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=noneshape=1L&anchor=D'
       }
     };
 
