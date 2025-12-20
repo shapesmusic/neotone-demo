@@ -51,7 +51,7 @@
       },
       'c-aegean': {
         name: 'C Aegean',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=noneshape=1L&anchor=D'
+        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=1L&anchor=D'
       }
     };
 
@@ -80,10 +80,10 @@
     function changeScale(scaleKey) {
       const scale = SCALE_OPTIONS[scaleKey];
       if (!scale) return;
-      
+
       currentEndpoint = scale.url;
       promise = fetchVideos(currentEndpoint);
-      
+
       Promise.all([promise]).then(() => {
         if (player && player.getPlayerState) {
           player.stopVideo();
