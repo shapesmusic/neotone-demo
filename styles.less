@@ -160,6 +160,59 @@ a {
       }
     }
 
+    label {
+      &[for] {
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      // Style for checkbox label
+      &.checkbox-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        margin: 0;
+        font-size: 20px;
+
+        input[type="checkbox"] {
+          appearance: none;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          width: 20px;
+          height: 20px;
+          border: 1px solid rgba(255, 255, 255, 0.5);
+          border-radius: 4px;
+          background: rgba(255, 255, 255, 0.1);
+          cursor: pointer;
+          position: relative;
+          margin: 0;
+          flex-shrink: 0;
+
+          &:checked {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.7);
+
+            &::after {
+              content: '✓';
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              color: #fff;
+              font-size: 16px;
+              font-weight: bold;
+            }
+          }
+
+          &:hover {
+            border-color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.2);
+          }
+        }
+      }
+    }
+
     span {
       color: #ff0;
       cursor: pointer;

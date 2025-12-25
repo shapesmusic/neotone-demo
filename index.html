@@ -27,35 +27,54 @@
     const SCALE_OPTIONS = {
       'd-kurd': {
         name: 'D Kurd',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=1R&anchor=R'
+        baseUrl: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=1R',
+        anchor: 'R'
       },
       'b-amara': {
         name: 'B Amara',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=2L&shape=3L&anchor=T'
+        baseUrl: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=2L&shape=3L',
+        anchor: 'T'
       },
       'e-amara': {
         name: 'E Amara',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=1L&shape=2L&anchor=M'
+        baseUrl: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=1L&shape=2L',
+        anchor: 'M'
       },
       'c-sharp-pygmy': {
         name: 'C# Pygmy',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=4L&anchor=B'
+        baseUrl: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=4L',
+        anchor: 'B'
       },
       'low-f-sharp-pygmy': {
         name: 'Low F# Pygmy',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=3L&shape=4L&anchor=V'
+        baseUrl: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=3L&shape=4L',
+        anchor: 'V'
       },
       'f-astronaut': {
         name: 'F2 Astronaut 16',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=4R&anchor=F'
+        baseUrl: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=4R',
+        anchor: 'F'
       },
       'c-aegean': {
         name: 'C Aegean',
-        url: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=1L&anchor=D'
+        baseUrl: 'https://api-9q2sw.ondigitalocean.app/songs?region=US&region=HU&limit=none&shape=1L',
+        anchor: 'D'
       }
     };
 
+    function buildScaleUrl(scaleKey, useTonalCenter) {
+      const scale = SCALE_OPTIONS[scaleKey];
+      if (!scale) return '';
+      
+      if (useTonalCenter) {
+        return scale.baseUrl + '&anchor=' + scale.anchor;
+      } else {
+        return scale.baseUrl;
+      }
+    }
+
     function fetchVideos(endpoint) {
+      console.log({ 'Fetching videos from': endpoint });
       return fetch(endpoint)
         .then(response => response.json())
         .then(data => {
@@ -66,8 +85,10 @@
         });
     }
 
-    // default to D Kurd
-    currentEndpoint = SCALE_OPTIONS['d-kurd'].url;
+    // default to D Kurd with tonal center (checked by default)
+    var useTonalCenter = true;
+    var currentScaleKey = 'd-kurd';
+    currentEndpoint = buildScaleUrl(currentScaleKey, useTonalCenter);
     let promise = fetchVideos(currentEndpoint);
 
     function playFirstVideo() {
@@ -81,7 +102,21 @@
       const scale = SCALE_OPTIONS[scaleKey];
       if (!scale) return;
 
-      currentEndpoint = scale.url;
+      currentScaleKey = scaleKey;
+      currentEndpoint = buildScaleUrl(scaleKey, useTonalCenter);
+      promise = fetchVideos(currentEndpoint);
+
+      Promise.all([promise]).then(() => {
+        if (player && player.getPlayerState) {
+          player.stopVideo();
+        }
+        playNext();
+      });
+    }
+
+    function toggleTonalCenter() {
+      useTonalCenter = $('#tonalCenterCheckbox').is(':checked');
+      currentEndpoint = buildScaleUrl(currentScaleKey, useTonalCenter);
       promise = fetchVideos(currentEndpoint);
 
       Promise.all([promise]).then(() => {
@@ -148,6 +183,8 @@
       startSeconds = moment.duration(startDur).format("s");
       endSeconds = moment.duration(endDur).format("s");
 
+      console.log('Current song playing:', JSON.stringify(vids[videoIndex], null, 2));
+
       player.loadVideoById({
         videoId: videoId,
         startSeconds: startSeconds,
@@ -208,7 +245,11 @@
           <option value="low-f-sharp-pygmy">Low F# Pygmy</option>
           <option value="f-astronaut">F2 Astronaut 16</option>
           <option value="c-aegean">C Aegean</option>
-        </select>
+        </select><br><br>
+        <label class="checkbox-label">
+          <input type="checkbox" id="tonalCenterCheckbox" checked onchange="toggleTonalCenter()">
+          Tonal Center
+        </label>
       </div>
 
       <div class="hinfo">
